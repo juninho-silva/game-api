@@ -19,6 +19,14 @@ func NewGameHandler(svc *services.GameService) *GameHandler {
 	return &GameHandler{service: svc}
 }
 
+// ListGames godoc
+// @Summary      List all games
+// @Description  Returns all games registered in the system
+// @Tags         games
+// @Produce      json
+// @Success      200  {array}   models.Game
+// @Failure      500  {object}  apiresponse.ErrorResponse
+// @Router       /games [get]
 func (h *GameHandler) ListGames(c *gin.Context) {
 	games, err := h.service.GetAllGames()
 	if err != nil {
@@ -29,6 +37,16 @@ func (h *GameHandler) ListGames(c *gin.Context) {
 	apiresponse.SendSuccess(c, http.StatusOK, "Games retrieved", games)
 }
 
+// GetGameByID godoc
+// @Summary      Get a game by ID
+// @Description  Returns a single game identified by its ID
+// @Tags         games
+// @Produce      json
+// @Param        id   path      string  true  "Game ID"
+// @Success      200  {object}  models.Game
+// @Failure      404  {object}  apiresponse.ErrorResponse
+// @Failure      500  {object}  apiresponse.ErrorResponse
+// @Router       /games/{id} [get]
 func (h *GameHandler) GetGameByID(c *gin.Context) {
 	gameID := c.Param("id")
 
@@ -45,6 +63,17 @@ func (h *GameHandler) GetGameByID(c *gin.Context) {
 	apiresponse.SendSuccess(c, http.StatusOK, "Game found", game)
 }
 
+// AddGame godoc
+// @Summary      Create a new game
+// @Description  Adds a new game to the collection
+// @Tags         games
+// @Accept       json
+// @Produce      json
+// @Param        game  body      models.GameCreateDTO  true  "Game payload"
+// @Success      201   {object}  models.Game
+// @Failure      400   {object}  apiresponse.ErrorResponse
+// @Failure      500   {object}  apiresponse.ErrorResponse
+// @Router       /games [post]
 func (h *GameHandler) AddGame(c *gin.Context) {
 	var dto models.GameCreateDTO
 
@@ -62,6 +91,19 @@ func (h *GameHandler) AddGame(c *gin.Context) {
 	apiresponse.SendSuccess(c, http.StatusCreated, "Game created", game)
 }
 
+// ModifyGame godoc
+// @Summary      Update an existing game
+// @Description  Updates game information identified by ID
+// @Tags         games
+// @Accept       json
+// @Produce      json
+// @Param        id    path      string                true  "Game ID"
+// @Param        game  body      models.GameUpdateDTO  true  "Updated game data"
+// @Success      200   {object}  models.Game
+// @Failure      400   {object}  apiresponse.ErrorResponse
+// @Failure      404   {object}  apiresponse.ErrorResponse
+// @Failure      500   {object}  apiresponse.ErrorResponse
+// @Router       /games/{id} [put]
 func (h *GameHandler) ModifyGame(c *gin.Context) {
 	gameID := c.Param("id")
 
@@ -85,6 +127,16 @@ func (h *GameHandler) ModifyGame(c *gin.Context) {
 	apiresponse.SendSuccess(c, http.StatusOK, "Game updated", game)
 }
 
+// RemoveGame godoc
+// @Summary      Delete a game
+// @Description  Removes a game from the system by ID
+// @Tags         games
+// @Produce      json
+// @Param        id   path      string  true  "Game ID"
+// @Success      200  {object}  apiresponse.SuccessResponse
+// @Failure      404  {object}  apiresponse.ErrorResponse
+// @Failure      500  {object}  apiresponse.ErrorResponse
+// @Router       /games/{id} [delete]
 func (h *GameHandler) RemoveGame(c *gin.Context) {
 	gameID := c.Param("id")
 
