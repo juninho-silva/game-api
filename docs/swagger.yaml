@@ -1,0 +1,199 @@
+basePath: /api/v1
+definitions:
+  apiresponse.APIResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+      ok:
+        type: boolean
+      payload: {}
+    type: object
+  models.Game:
+    properties:
+      created_at:
+        type: string
+      genre:
+        type: string
+      id:
+        type: string
+      platform:
+        type: string
+      publisher:
+        type: string
+      release_year:
+        maximum: 2100
+        minimum: 1970
+        type: integer
+      title:
+        type: string
+      updated_at:
+        type: string
+    required:
+    - genre
+    - release_year
+    - title
+    type: object
+  models.GameCreateDTO:
+    properties:
+      genre:
+        type: string
+      platform:
+        type: string
+      publisher:
+        type: string
+      release_year:
+        maximum: 2100
+        minimum: 1970
+        type: integer
+      title:
+        type: string
+    required:
+    - genre
+    - release_year
+    - title
+    type: object
+  models.GameUpdateDTO:
+    properties:
+      genre:
+        type: string
+      platform:
+        type: string
+      publisher:
+        type: string
+      release_year:
+        maximum: 2100
+        minimum: 1970
+        type: integer
+      title:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: Suporte da API
+    url: http://www.swagger.io/support
+  description: Uma API de gerenciamento de produtos com documentação do Swagger
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Product API
+  version: "1.0"
+paths:
+  /games:
+    get:
+      description: Returns all games registered in the system
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/models.Game'
+            type: array
+      summary: List all games
+      tags:
+      - games
+    post:
+      consumes:
+      - application/json
+      description: Adds a new game to the collection
+      parameters:
+      - description: Game payload
+        in: body
+        name: game
+        required: true
+        schema:
+          $ref: '#/definitions/models.GameCreateDTO'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Game'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apiresponse.APIResponse'
+      summary: Create a new game
+      tags:
+      - games
+  /games/{id}:
+    delete:
+      description: Removes a game from the system by ID
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/apiresponse.APIResponse'
+      summary: Delete a game
+      tags:
+      - games
+    get:
+      description: Returns a single game identified by its ID
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Game'
+      summary: Get a game by ID
+      tags:
+      - games
+    put:
+      consumes:
+      - application/json
+      description: Updates game information identified by ID
+      parameters:
+      - description: Game ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated game data
+        in: body
+        name: game
+        required: true
+        schema:
+          $ref: '#/definitions/models.GameUpdateDTO'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.Game'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/apiresponse.APIResponse'
+      summary: Update an existing game
+      tags:
+      - games
+securityDefinitions:
+  Bearer:
+    description: Type "Bearer" seguido de um espaço e um token JWT.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

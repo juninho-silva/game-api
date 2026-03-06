@@ -15,8 +15,31 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
+
+	_ "game-api/docs"
 )
 
+// @title           Product API
+// @version         1.0
+// @description     Uma API de gerenciamento de produtos com documentação do Swagger
+// @termsOfService  http://swagger.io/terms/
+
+// @contact.name   Suporte da API
+// @contact.url    http://www.swagger.io/support
+// @contact.email  support@swagger.io
+
+// @license.name  Apache 2.0
+// @license.url   http://www.apache.org/licenses/LICENSE-2.0.html
+
+// @host      localhost:8080
+// @BasePath  /api/v1
+
+// @securityDefinitions.apikey Bearer
+// @in header
+// @name Authorization
+// @description Type "Bearer" seguido de um espaço e um token JWT.
 func main() {
 	cfg := configs.LoadConfig()
 
@@ -31,7 +54,7 @@ func main() {
 	waitForShutdown(srv)
 }
 
-func setupRouter(cfg *configs.Config) *gin.Engine {
+func setupRouter(_ *configs.Config) *gin.Engine {
 	router := gin.New()
 	router.Use(gin.Recovery())
 	router.Use(middleware.RequestLogger())
@@ -61,6 +84,7 @@ func registerRoutes(r *gin.Engine, gh *handlers.GameHandler, hh *handlers.Health
 			gamesGroup.DELETE("/:id", gh.RemoveGame)
 		}
 	}
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
 }
 
 func createServer(cfg *configs.Config, handler http.Handler) *http.Server {
